@@ -76,4 +76,19 @@ NSString *_Nullable WCPreferredContainer(void);
 /// 在指定容器里找 mmexpt 目录（多开时直接指定分身容器）。
 NSArray<NSString *> *WCExptDirectoriesInContainer(NSString *container, NSString *_Nullable *_Nullable diagnostic);
 
+/// 消费一条外部沙盒扩展 Token（如来自 Facet / blobswap 激活助手），成功返回 handle（>=0）。
+int64_t WCConsumeSandboxToken(NSString *token);
+
+/// 启动时自动恢复并消费之前保存的外部沙盒 Token，返回已生效的路径列表。
+NSArray<NSString *> *WCConsumeSavedSandboxTokens(void);
+
+/// 解析并消费剪贴板中的一条或多条换行分隔 Token，持久化有效 Token，返回成功消费条数。
+NSInteger WCImportSandboxTokens(NSString *raw, NSArray<NSString *> *_Nullable *_Nullable addedPaths);
+
+/// 当前进程已生效的外部沙盒 Token 路径列表。
+NSArray<NSString *> *WCActiveSandboxTokenPaths(void);
+
+/// 清除已保存的外部沙盒 Token。
+void WCClearSandboxTokens(void);
+
 NS_ASSUME_NONNULL_END

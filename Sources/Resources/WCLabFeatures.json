@@ -1,5 +1,5 @@
 {
-  "timestamp": 1796828051,
+  "timestamp": 1797263003,
   "categories": [
     {
       "id": "visual",
@@ -322,6 +322,218 @@
       }
     },
     {
+      "id": "clicfg_voip_open_contact_profile",
+      "title": "通话中进对方资料页",
+      "desc": "通话中点击对方头像可进入其资料页。",
+      "category": "chat",
+      "keys": [
+        {
+          "key": "clicfg_voip_open_contact_profile",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Open Profile During a Call",
+          "desc": "During a call, tap the other person's avatar to open their profile."
+        },
+        "zh-Hant": {
+          "title": "通話中進對方資料頁",
+          "desc": "通話中點擊對方頭像可進入其資料頁。"
+        },
+        "vi": {
+          "title": "Mở trang hồ sơ khi đang gọi",
+          "desc": "Khi đang gọi, chạm vào ảnh đại diện của đối phương để mở trang hồ sơ."
+        }
+      }
+    },
+    {
+      "id": "clicfg_voip_mp_horizontal_split_ios",
+      "title": "多人视频通话水平分屏",
+      "desc": "多人视频通话时画面以水平分屏方式排列。",
+      "category": "chat",
+      "keys": [
+        {
+          "key": "clicfg_voip_mp_horizontal_split_ios",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Horizontal Split in Group Video Calls",
+          "desc": "In a group video call, participants are arranged in a horizontal split layout."
+        },
+        "zh-Hant": {
+          "title": "多人視訊通話水平分割",
+          "desc": "多人視訊通話時畫面以水平分割方式排列。"
+        },
+        "vi": {
+          "title": "Chia đôi màn hình ngang khi gọi video nhóm",
+          "desc": "Khi gọi video nhóm, các khung hình được sắp xếp theo kiểu chia đôi màn hình ngang."
+        }
+      }
+    },
+    {
+      "id": "clicfg_voip_float_card_layout_wrap_ios",
+      "title": "来电悬浮卡长昵称换行",
+      "desc": "来电顶部悬浮卡片在昵称过长时自动换行显示。",
+      "category": "chat",
+      "keys": [
+        {
+          "key": "clicfg_voip_float_card_layout_wrap_ios",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Wrap Long Names on Call Banner",
+          "desc": "The incoming-call banner at the top wraps long nicknames onto multiple lines."
+        },
+        "zh-Hant": {
+          "title": "來電懸浮卡長暱稱換行",
+          "desc": "來電頂部懸浮卡片在暱稱過長時自動換行顯示。"
+        },
+        "vi": {
+          "title": "Xuống dòng tên dài trên thẻ cuộc gọi",
+          "desc": "Thẻ cuộc gọi đến ở trên cùng sẽ xuống dòng khi biệt danh quá dài."
+        }
+      }
+    },
+    {
+      "id": "clicfg_voip_non_duo_layout_menu_ios",
+      "title": "视频通话我的画面调节",
+      "desc": "视频通话时可通过菜单调节自己画面的位置与布局。",
+      "category": "chat",
+      "keys": [
+        {
+          "key": "clicfg_voip_non_duo_layout_menu_ios",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Adjust Your Own Video in Calls",
+          "desc": "During a video call, use a menu to adjust the position and layout of your own picture."
+        },
+        "zh-Hant": {
+          "title": "視訊通話我的畫面調整",
+          "desc": "視訊通話時可透過選單調整自己畫面的位置與版面。"
+        },
+        "vi": {
+          "title": "Điều chỉnh khung hình của bạn khi gọi video",
+          "desc": "Khi gọi video, dùng menu để điều chỉnh vị trí và bố cục khung hình của bạn."
+        }
+      }
+    },
+    {
+      "id": "fav_multi_select_send",
+      "title": "收藏多选发送",
+      "desc": "进入收藏后可多选条目，批量转发发送给好友或群。",
+      "category": "chat",
+      "keys": [
+        {
+          "key": "clicfg_fav_new_multselect",
+          "value": "1"
+        },
+        {
+          "key": "clicfg_fav_chat_multi_select_enable",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Multi-Select Favorites to Send",
+          "desc": "In Favorites, select several items and forward them to friends or groups at once."
+        },
+        "zh-Hant": {
+          "title": "收藏多選傳送",
+          "desc": "進入收藏後可多選項目，批次轉發傳送給好友或群組。"
+        },
+        "vi": {
+          "title": "Chọn nhiều mục Yêu thích để gửi",
+          "desc": "Trong Yêu thích, chọn nhiều mục và chuyển tiếp đến bạn bè hoặc nhóm cùng lúc."
+        }
+      }
+    },
+    {
+      "id": "clicfg_voice_trans_emoji_recommend",
+      "title": "语音转文字联动推荐表情",
+      "desc": "语音转文字输入时联动推荐表情。",
+      "category": "chat",
+      "keys": [
+        {
+          "key": "clicfg_voice_trans_emoji_recommend",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Sticker Suggestions in Voice-to-Text",
+          "desc": "Suggests stickers while using voice-to-text input."
+        },
+        "zh-Hant": {
+          "title": "語音轉文字連動推薦表情",
+          "desc": "語音轉文字輸入時連動推薦表情。"
+        },
+        "vi": {
+          "title": "Gợi ý nhãn dán khi chuyển giọng nói thành văn bản",
+          "desc": "Gợi ý nhãn dán khi nhập bằng chuyển giọng nói thành văn bản."
+        }
+      }
+    },
+    {
+      "id": "clicfg_voice_trans_at_user",
+      "title": "语音转文字支持 @人",
+      "desc": "语音转文字输入支持 @ 成员。",
+      "category": "chat",
+      "keys": [
+        {
+          "key": "clicfg_voice_trans_at_user",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Mentions in Voice-to-Text",
+          "desc": "Voice-to-text input supports @mentioning people."
+        },
+        "zh-Hant": {
+          "title": "語音轉文字支援 @人",
+          "desc": "語音轉文字輸入支援 @ 成員。"
+        },
+        "vi": {
+          "title": "Nhắc tên trong chuyển giọng nói thành văn bản",
+          "desc": "Nhập bằng chuyển giọng nói thành văn bản hỗ trợ @nhắc tên."
+        }
+      }
+    },
+    {
+      "id": "clicfg_image_edit_add_to_emoticon",
+      "title": "图片编辑后加为表情",
+      "desc": "图片编辑完成后可直接添加到表情。",
+      "category": "chat",
+      "keys": [
+        {
+          "key": "clicfg_image_edit_add_to_emoticon",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Add Edited Image to Stickers",
+          "desc": "After editing an image, add it directly to your stickers."
+        },
+        "zh-Hant": {
+          "title": "圖片編輯後加為表情",
+          "desc": "圖片編輯完成後可直接加入表情。"
+        },
+        "vi": {
+          "title": "Thêm ảnh đã chỉnh sửa vào nhãn dán",
+          "desc": "Sau khi chỉnh sửa ảnh, thêm trực tiếp vào nhãn dán."
+        }
+      }
+    },
+    {
       "id": "clicfg_multimsg_copy_open_type",
       "title": "新版多选复制",
       "desc": "启用微信新版消息多选复制（8.0.71+，复制后使用微信自带粘贴发送）。",
@@ -370,6 +582,62 @@
         "vi": {
           "title": "Gộp ảnh thành chồng",
           "desc": "Nhiều ảnh gửi liên tiếp sẽ hiển thị gộp thành một chồng thẻ."
+        }
+      }
+    },
+    {
+      "id": "moments_hdr_videos",
+      "title": "朋友圈 HDR 视频",
+      "desc": "朋友圈支持 HDR 视频播放与导出。",
+      "category": "moments",
+      "keys": [
+        {
+          "key": "clicfg_moments_can_play_hdr_videos",
+          "value": "1"
+        },
+        {
+          "key": "clicfg_moments_can_export_hdr_videos",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "HDR Videos in Moments",
+          "desc": "Moments can play and export HDR videos."
+        },
+        "zh-Hant": {
+          "title": "朋友圈 HDR 影片",
+          "desc": "朋友圈支援 HDR 影片播放與匯出。"
+        },
+        "vi": {
+          "title": "Video HDR trong Khoảnh khắc",
+          "desc": "Khoảnh khắc có thể phát và xuất video HDR."
+        }
+      }
+    },
+    {
+      "id": "clicfg_moments_publish_progress_enable",
+      "title": "朋友圈发布进度条",
+      "desc": "发布朋友圈时显示上传进度条。",
+      "category": "moments",
+      "keys": [
+        {
+          "key": "clicfg_moments_publish_progress_enable",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Posting Progress Bar in Moments",
+          "desc": "Shows an upload progress bar while posting to Moments."
+        },
+        "zh-Hant": {
+          "title": "朋友圈發佈進度條",
+          "desc": "發佈朋友圈時顯示上傳進度條。"
+        },
+        "vi": {
+          "title": "Thanh tiến trình khi đăng Khoảnh khắc",
+          "desc": "Hiển thị thanh tiến trình tải lên khi đăng Khoảnh khắc."
         }
       }
     },
@@ -516,6 +784,84 @@
         "vi": {
           "title": "Ẩn cuộc gọi trong 1 giờ",
           "desc": "Thêm tùy chọn “Ẩn cuộc gọi của anh ấy trong 1 giờ” ở màn hình cuộc gọi đến (8.0.72+)."
+        }
+      }
+    },
+    {
+      "id": "clicfg_fav_turn_to_note_in_longclick_ios_enable",
+      "title": "收藏长按转笔记",
+      "desc": "长按收藏条目可直接转为笔记。",
+      "category": "utility",
+      "keys": [
+        {
+          "key": "clicfg_fav_turn_to_note_in_longclick_ios_enable",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Long-Press Favorite to Note",
+          "desc": "Long-press a favorite item to turn it into a note."
+        },
+        "zh-Hant": {
+          "title": "收藏長按轉筆記",
+          "desc": "長按收藏項目可直接轉為筆記。"
+        },
+        "vi": {
+          "title": "Nhấn giữ mục Yêu thích để tạo ghi chú",
+          "desc": "Nhấn giữ một mục yêu thích để chuyển thành ghi chú."
+        }
+      }
+    },
+    {
+      "id": "clicfg_fav_live_photo_ios",
+      "title": "收藏支持实况图",
+      "desc": "收藏支持保存与查看实况照片（8.0.81+）。",
+      "category": "utility",
+      "keys": [
+        {
+          "key": "clicfg_fav_live_photo_ios",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Live Photos in Favorites",
+          "desc": "Favorites can save and view Live Photos (8.0.81+)."
+        },
+        "zh-Hant": {
+          "title": "收藏支援實況圖",
+          "desc": "收藏支援儲存與檢視實況照片（8.0.81+）。"
+        },
+        "vi": {
+          "title": "Ảnh trực tiếp trong Yêu thích",
+          "desc": "Yêu thích có thể lưu và xem Ảnh trực tiếp (8.0.81+)."
+        }
+      }
+    },
+    {
+      "id": "clicfg_contact_remark_voice_input_open_switch",
+      "title": "备注页语音输入",
+      "desc": "联系人备注页支持语音输入（8.0.79+）。",
+      "category": "utility",
+      "keys": [
+        {
+          "key": "clicfg_contact_remark_voice_input_open_switch",
+          "value": "1"
+        }
+      ],
+      "i18n": {
+        "en": {
+          "title": "Voice Input on Remark Page",
+          "desc": "The contact remark page supports voice input (8.0.79+)."
+        },
+        "zh-Hant": {
+          "title": "備註頁語音輸入",
+          "desc": "聯絡人備註頁支援語音輸入（8.0.79+）。"
+        },
+        "vi": {
+          "title": "Nhập bằng giọng nói ở trang ghi chú",
+          "desc": "Trang ghi chú liên hệ hỗ trợ nhập bằng giọng nói (8.0.79+)."
         }
       }
     },

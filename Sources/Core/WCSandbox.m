@@ -34,7 +34,10 @@
 #include <libkern/OSByteOrder.h>
 
 static NSString *const kOverrideKey = @"wclab.appGroupOverride";
+static NSString *const kSandboxTokensKey = @"wclab.sandboxTokens.v1";
 static NSString *const kAppsRoot = @"/private/var/mobile/Containers/Data/Application";
+
+extern int64_t sandbox_extension_consume(const char *token);
 
 static NSString *WCLastGoodGroup;   // 只在授权串行调用里读写
 static NSString *WCPreferredContainerPath;   // 多开时选中的微信容器
@@ -50,6 +53,117 @@ static void WCSandboxLog(NSString *format, ...) {
     [[NSNotificationCenter defaultCenter] postNotificationName:@"WCLab.sandbox.log"
                                                         object:nil
                                                       userInfo:@{@"message": message}];
+}
+
+static NSMutableSet<NSString *> *WCConsumedTokenRoots;
+static NSLock *WCTokenLock(void) {
+    static NSLock *lock;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ lock = [NSLock new]; });
+    return lock;
+}
+
+static NSString *WCNormalizeTokenPath(NSString *path) {
+    if (!path.length) return @"";
+    NSString *p = [path stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    while (p.length > 1 && [p hasSuffix:@"/"]) {
+        p = [p substringToIndex:p.length - 1];
+    }
+    if ([p hasPrefix:@"/var/"]) {
+        p = [@"/private" stringByAppendingString:p];
+    }
+    return p;
+}
+
+static NSString *_Nullable WCExtractTokenPath(NSString *token) {
+    NSArray<NSString *> *parts = [token componentsSeparatedByString:@";"];
+    if (!parts.count) return nil;
+    NSString *last = [parts.lastObject stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    return [last hasPrefix:@"/"] ? last : nil;
+}
+
+int64_t WCConsumeSandboxToken(NSString *token) {
+    NSString *trimmed = [token stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+    if (!trimmed.length) return -1;
+    const char *raw = trimmed.UTF8String;
+    if (!raw || !raw[0]) return -1;
+    int64_t handle = sandbox_extension_consume(raw);
+    if (handle >= 0) {
+        WCSandboxLog(@"token: consumed (handle=%lld)", handle);
+    } else {
+        WCSandboxLog(@"token: consume failed (errno=%d)", errno);
+    }
+    return handle;
+}
+
+NSArray<NSString *> *WCConsumeSavedSandboxTokens(void) {
+    NSArray<NSString *> *saved = [NSUserDefaults.standardUserDefaults stringArrayForKey:kSandboxTokensKey];
+    if (!saved.count) return @[];
+    NSMutableSet<NSString *> *roots = [NSMutableSet set];
+    for (NSString *raw in saved) {
+        if (WCConsumeSandboxToken(raw) >= 0) {
+            NSString *path = WCExtractTokenPath(raw);
+            if (path.length) [roots addObject:WCNormalizeTokenPath(path)];
+        }
+    }
+    NSLock *lock = WCTokenLock();
+    [lock lock];
+    if (!WCConsumedTokenRoots) WCConsumedTokenRoots = [NSMutableSet set];
+    [WCConsumedTokenRoots unionSet:roots];
+    NSArray<NSString *> *sorted = [WCConsumedTokenRoots.allObjects sortedArrayUsingSelector:@selector(compare:)];
+    [lock unlock];
+    return sorted;
+}
+
+NSInteger WCImportSandboxTokens(NSString *raw, NSArray<NSString *> *_Nullable *_Nullable addedPaths) {
+    NSArray<NSString *> *lines = [raw componentsSeparatedByCharactersInSet:NSCharacterSet.newlineCharacterSet];
+    NSMutableArray<NSString *> *saved = [([NSUserDefaults.standardUserDefaults stringArrayForKey:kSandboxTokensKey] ?: @[]) mutableCopy];
+    NSMutableArray<NSString *> *added = [NSMutableArray array];
+    NSInteger consumed = 0;
+
+    for (NSString *line in lines) {
+        NSString *tok = [line stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];
+        if (!tok.length) continue;
+        if (WCConsumeSandboxToken(tok) >= 0) {
+            consumed += 1;
+            NSString *path = WCExtractTokenPath(tok);
+            if (path.length) {
+                NSString *norm = WCNormalizeTokenPath(path);
+                NSLock *lock = WCTokenLock();
+                [lock lock];
+                if (!WCConsumedTokenRoots) WCConsumedTokenRoots = [NSMutableSet set];
+                [WCConsumedTokenRoots addObject:norm];
+                [lock unlock];
+                [added addObject:norm];
+            }
+            if (![saved containsObject:tok]) {
+                [saved addObject:tok];
+            }
+        }
+    }
+    if (consumed > 0) {
+        [NSUserDefaults.standardUserDefaults setObject:saved forKey:kSandboxTokensKey];
+    }
+    if (addedPaths) *addedPaths = added;
+    return consumed;
+}
+
+NSArray<NSString *> *WCActiveSandboxTokenPaths(void) {
+    NSLock *lock = WCTokenLock();
+    [lock lock];
+    NSArray<NSString *> *sorted = WCConsumedTokenRoots
+        ? [WCConsumedTokenRoots.allObjects sortedArrayUsingSelector:@selector(compare:)]
+        : @[];
+    [lock unlock];
+    return sorted;
+}
+
+void WCClearSandboxTokens(void) {
+    [NSUserDefaults.standardUserDefaults removeObjectForKey:kSandboxTokensKey];
+    NSLock *lock = WCTokenLock();
+    [lock lock];
+    [WCConsumedTokenRoots removeAllObjects];
+    [lock unlock];
 }
 
 #pragma mark - 生效签名里的 App Group

@@ -169,3 +169,71 @@ struct DiagnosticsTextView: View {
         }
     }
 }
+
+struct SandboxTokenView: View {
+    @EnvironmentObject private var store: WCLabStore
+    @State private var paths: [String] = WCActiveSandboxTokenPaths()
+    @State private var statusMessage: String?
+
+    var body: some View {
+        List {
+            Section {
+                Button {
+                    pasteFromClipboard()
+                } label: {
+                    Label("Paste Token from Clipboard", systemImage: "doc.on.clipboard")
+                }
+                if !paths.isEmpty {
+                    Button(role: .destructive) {
+                        WCClearSandboxTokens()
+                        paths = []
+                        statusMessage = String(localized: "Imported tokens cleared.")
+                    } label: {
+                        Label("Clear Imported Tokens", systemImage: "trash")
+                    }
+                }
+            } header: {
+                Text("Activation Helper")
+            } footer: {
+                Text("Paste a sandbox token copied from Facet or YangJiiii/blobswap (hotd0g helper) so WCLab can run with any Bundle ID without needing the exact profile App ID.")
+            }
+
+            if !paths.isEmpty {
+                Section("Active Token Paths") {
+                    ForEach(paths, id: \.self) { p in
+                        Text(p)
+                            .font(.caption.monospaced())
+                            .foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
+        .navigationTitle("Sandbox Token")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear { paths = WCActiveSandboxTokenPaths() }
+        .alert("WCLab", isPresented: Binding(
+            get: { statusMessage != nil },
+            set: { if !$0 { statusMessage = nil } }
+        )) {
+            Button("OK") { statusMessage = nil }
+        } message: {
+            Text(statusMessage ?? "")
+        }
+    }
+
+    private func pasteFromClipboard() {
+        guard let raw = UIPasteboard.general.string?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !raw.isEmpty else {
+            statusMessage = String(localized: "Clipboard is empty.")
+            return
+        }
+        let consumed = WCImportSandboxTokens(raw, nil)
+        paths = WCActiveSandboxTokenPaths()
+        if consumed > 0 {
+            statusMessage = String(localized: "Token imported and activated.")
+            store.bootstrapEnvironment(showError: false)
+        } else {
+            statusMessage = String(localized: "Invalid or expired sandbox token.")
+        }
+    }
+}

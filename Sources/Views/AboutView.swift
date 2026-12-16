@@ -47,6 +47,11 @@ struct AboutView: View {
                     Text("Exploit")
                 }
                 row("Status", value: store.sandboxStatusText)
+                NavigationLink {
+                    SandboxTokenView()
+                } label: {
+                    Label("Sandbox Token", systemImage: "key.horizontal")
+                }
                 Button {
                     showsGroupSheet = true
                 } label: {

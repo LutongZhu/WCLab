@@ -4,6 +4,10 @@ import SwiftUI
 
 @main
 struct WCLabApp: App {
+    init() {
+        _ = WCConsumeSavedSandboxTokens()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
